@@ -10,6 +10,10 @@
 
   var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   var theme = stored || (prefersDark ? "dark" : "light");
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("theme") === "dark" || params.get("theme") === "light") {
+    theme = params.get("theme");
+  }
   root.setAttribute("data-theme", theme);
 
   var themeToggle = document.getElementById("theme-toggle");
